@@ -1,0 +1,37 @@
+title: Callout
+fields:
+  -
+    handle: callout
+    field:
+      type: group
+      display: Callout
+      fullscreen: false
+      border: false
+      fields:
+        -
+          handle: url
+          field:
+            type: link
+            display: URL
+            container: uploads
+            hide_display: true
+        -
+          handle: label
+          field:
+            type: text
+            display: Label
+            placeholder: 'Link Text'
+            hide_display: true
+            width: 50
+            if:
+              url: 'not null'
+        -
+          handle: new_window
+          field:
+            type: toggle
+            display: 'New Window'
+            width: 50
+            inline_label: 'New Window'
+            hide_display: true
+            if:
+              url: 'not null'

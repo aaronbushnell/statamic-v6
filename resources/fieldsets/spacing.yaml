@@ -1,0 +1,26 @@
+title: Spacing
+fields:
+  -
+    handle: remove_top_spacing
+    field:
+      default: false
+      type: toggle
+      display: 'Remove Top Spacing'
+      width: 50
+      listable: hidden
+      instructions_position: above
+      visibility: visible
+      replicator_preview: false
+      hide_display: false
+  -
+    handle: remove_bottom_spacing
+    field:
+      default: false
+      type: toggle
+      display: 'Remove Bottom Spacing'
+      width: 50
+      listable: hidden
+      instructions_position: above
+      visibility: visible
+      replicator_preview: false
+      hide_display: false

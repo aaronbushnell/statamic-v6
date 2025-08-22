@@ -1,0 +1,325 @@
+title: Blocks
+fields:
+  -
+    handle: blocks
+    field:
+      collapse: true
+      type: replicator
+      display: Blocks
+      sets:
+        blocks:
+          display: Blocks
+          instructions: 'Rich text, heros, and more'
+          icon: layout-split-horizontal
+          sets:
+            accordions:
+              display: Accordions
+              icon: form-drop-down-menu
+              fields:
+                -
+                  handle: heading
+                  field:
+                    type: text
+                    display: Heading
+                -
+                  handle: accordions
+                  field:
+                    type: replicator
+                    display: Accordions
+                    sets:
+                      new_set_group:
+                        display: 'New Set Group'
+                        sets:
+                          accordion:
+                            display: Accordion
+                            fields:
+                              -
+                                handle: heading
+                                field:
+                                  input_type: text
+                                  antlers: false
+                                  type: text
+                                  display: Heading
+                                  icon: text
+                                  listable: hidden
+                                  instructions_position: above
+                                  visibility: visible
+                                  hide_display: false
+                                  validate:
+                                    - required
+                              -
+                                handle: body
+                                field:
+                                  buttons:
+                                    - h2
+                                    - h3
+                                    - bold
+                                    - italic
+                                    - unorderedlist
+                                    - orderedlist
+                                    - removeformat
+                                    - quote
+                                    - anchor
+                                    - image
+                                    - table
+                                  smart_typography: false
+                                  save_html: false
+                                  inline: false
+                                  toolbar_mode: fixed
+                                  reading_time: false
+                                  fullscreen: true
+                                  allow_source: true
+                                  enable_input_rules: true
+                                  enable_paste_rules: true
+                                  remove_empty_nodes: false
+                                  antlers: false
+                                  link_noopener: false
+                                  link_noreferrer: false
+                                  target_blank: false
+                                  type: bard
+                                  display: Body
+                                  icon: bard
+                                  listable: hidden
+                                  instructions_position: above
+                                  visibility: visible
+                                  hide_display: false
+                                  validate:
+                                    - required
+                -
+                  import: spacing
+            cta_grid:
+              display: 'CTA (Grid)'
+              icon: dashboard-layout
+              fields:
+                -
+                  handle: callouts
+                  field:
+                    type: replicator
+                    display: Callouts
+                    validate:
+                      - 'min:2'
+                    sets:
+                      new_set_group:
+                        display: 'New Set Group'
+                        sets:
+                          cta:
+                            display: CTA
+                            fields:
+                              -
+                                handle: image
+                                field:
+                                  max_files: 1
+                                  container: uploads
+                                  type: assets
+                                  display: Image
+                                  instructions: 'For best results upload a 600×300 image with a focal point added to the subject of the image.'
+                                  validate:
+                                    - image
+                              -
+                                handle: heading
+                                field:
+                                  type: text
+                                  display: Heading
+                                  validate:
+                                    - required
+                              -
+                                handle: body
+                                field:
+                                  buttons:
+                                    - h2
+                                    - h3
+                                    - bold
+                                    - italic
+                                    - unorderedlist
+                                    - orderedlist
+                                    - removeformat
+                                    - quote
+                                    - anchor
+                                    - alignleft
+                                    - aligncenter
+                                    - alignright
+                                    - alignjustify
+                                  remove_empty_nodes: false
+                                  type: bard
+                                  display: Body
+                              -
+                                import: callout
+            cta_image:
+              display: 'CTA (Image)'
+              icon: text-formatting-wrap-image-left
+              fields:
+                -
+                  handle: heading
+                  field:
+                    type: text
+                    display: Heading
+                -
+                  handle: body
+                  field:
+                    remove_empty_nodes: false
+                    type: bard
+                    display: Body
+                -
+                  import: callout
+                -
+                  handle: image
+                  field:
+                    max_files: 1
+                    container: uploads
+                    type: assets
+                    display: Image
+                    validate:
+                      - 'max:1'
+                -
+                  handle: text_alignment
+                  field:
+                    options:
+                      left: Left
+                      right: Right
+                    type: select
+                    display: 'Text Alignment'
+                    default: left
+                -
+                  import: spacing
+            embed:
+              display: Embed
+              icon: programming-script-code-brackets
+              fields:
+                -
+                  handle: code
+                  field:
+                    theme: light
+                    mode_selectable: false
+                    type: code
+                    display: Code
+                -
+                  import: spacing
+            form:
+              display: Form
+              icon: form-text-field
+              fields:
+                -
+                  handle: form_name
+                  field:
+                    max_items: 1
+                    type: form
+                    display: 'Form Name'
+                -
+                  import: spacing
+            hero:
+              display: Hero
+              icon: presentation-board
+              fields:
+                -
+                  handle: heading
+                  field:
+                    type: text
+                    display: Heading
+                -
+                  handle: subheading
+                  field:
+                    type: textarea
+                    display: Subheading
+                -
+                  handle: callouts
+                  field:
+                    type: grid
+                    display: Callouts
+                    hide_display: true
+                    max_rows: 2
+                    validate:
+                      - 'max:2'
+                    add_row: 'Add callout'
+                    fullscreen: false
+                    fields:
+                      -
+                        import: callout
+            rich_text:
+              display: 'Rich Text'
+              icon: text-formatting-initial-letter
+              fields:
+                -
+                  handle: body
+                  field:
+                    remove_empty_nodes: false
+                    type: bard
+                    display: Body
+                -
+                  import: spacing
+            testimonial:
+              display: Testimonial
+              icon: text-formatting-quotation
+              fields:
+                -
+                  handle: quote
+                  field:
+                    buttons:
+                      - h2
+                      - h3
+                      - bold
+                      - italic
+                      - unorderedlist
+                      - orderedlist
+                      - removeformat
+                      - anchor
+                    remove_empty_nodes: false
+                    type: bard
+                    display: Quote
+                    validate:
+                      - required
+                -
+                  handle: author
+                  field:
+                    type: text
+                    display: Author
+                    validate:
+                      - required
+                -
+                  handle: position
+                  field:
+                    type: text
+                    display: Position
+            video:
+              display: Video
+              icon: media-webcam-video
+              fields:
+                -
+                  handle: short_description
+                  field:
+                    type: text
+                    display: 'Short Description'
+                    instructions: 'A short description displayed to users who rely on assistive devices.'
+                    validate:
+                      - required
+                -
+                  handle: video
+                  field:
+                    type: video
+                    display: Video
+                -
+                  import: spacing
+        listings:
+          display: Listings
+          instructions: 'Dynamically displays related content'
+          icon: text-formatting-image-top
+          sets:
+            blog_listing:
+              display: 'Blog (Listing)'
+              icon: media-news-paper
+              fields:
+                -
+                  handle: instructions
+                  field:
+                    type: text
+                    display: Instructions
+                    instructions: 'This block does not require any customization! Including it will display a listing of all blog posts.'
+            search:
+              display: Search
+              icon: search-magnifying-glass
+              fields:
+                -
+                  handle: instructions
+                  field:
+                    type: text
+                    display: Instructions
+                    instructions: "Including this block will render both a search field and the results from their user's query"
